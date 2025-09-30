@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proxima Stock Exchange</title>
+  <style>
+    /* Reset */
+    * {margin:0;padding:0;box-sizing:border-box;}
+    
+    /* Animated gradient background */
+    body {
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+      background: linear-gradient(-45deg, #0A1F44, #2A52BE, #ffffff, #fff8e1);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: #0A1F44; /* default text color */
+    }
+
+    @keyframes gradientBG {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    /* Optional subtle overlay texture */
+    body::before {
+      content: "";
+      position: fixed;
+      top:0; left:0; right:0; bottom:0;
+      background: url('https://www.transparenttextures.com/patterns/waves.png') repeat;
+      opacity: 0.05;
+      z-index: -1;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top:0;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      background:#0A1F44; /* Navy */
+      padding:10px 20px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.3);
+      z-index:1000;
+    }
+    .logo {
+      font-size:28px;
+      font-weight:bold;
+      color:#FFD700; /* Light Gold */
+      text-shadow:1px 1px 3px rgba(0,0,0,0.3);
+    }
+    nav a {
+      color:white;
+      text-decoration:none;
+      margin-left:20px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+    nav a:hover {color:#2A52BE;} /* Royal Blue */
+
+    /* Sections */
+    section {
+      padding:100px 20px;
+      min-height:100vh;
+    }
+    h2 {
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    /* Form */
+    form {
+      max-width:400px;
+      margin:0 auto;
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 4px 8px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width:100%;
+      padding:10px;
+      margin:10px 0;
+      border-radius:5px;
+      border:1px solid #ccc;
+    }
+    button {
+      background:#2A52BE; /* Royal Blue */
+      color:white;
+      border:none;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    button:hover {background:#FFD700;color:#0A1F44;} /* Light Gold hover */
+
+    /* Cards */
+    .card {
+      background:white;
+      max-width:600px;
+      margin:20px auto;
+      padding:30px;
+      border-radius:10px;
+      box-shadow:0 4px 8px rgba(0,0,0,0.1);
+      text-align:center;
+    }
+    .profile-card {max-width:400px;}
+
+    /* Footer */
+    footer {
+      text-align:center;
+      padding:20px;
+      background:#0A1F44;
+      color:white;
+    }
+    footer a {color:#FFD700;text-decoration:none;}
+    footer a:hover {color:#2A52BE;}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Proxima Stock Exchange</div>
+  <nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#signup">Sign Up</a>
+    <a href="#profile">Profile</a>
+  </nav>
+</header>
+
+<section id="dashboard">
+  <h2>Trading Dashboard</h2>
+  <div class="card">
+    <p id="dashboardWelcome">Welcome, Guest!</p>
+    <p>Balance: <strong id="balanceDisplay">R100</strong></p>
+    <div id="chart" style="height:400px;">
+      <!-- TradingView Widget -->
+      <div id="tradingview_widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+      <script type="text/javascript">
+        new TradingView.widget({
+          "container_id": "tradingview_widget",
+          "width": "100%",
+          "height": 400,
+          "symbol": "FX_IDC:USDZAR",
+          "interval": "60",
+          "timezone": "Etc/UTC",
+          "theme": "light",
+          "style": "1",
+          "locale": "en",
+          "toolbar_bg": "#f1f3f6",
+          "enable_publishing": false,
+          "hide_top_toolbar": false,
+          "hide_legend": false,
+          "save_image": false
+        });
+      </script>
+    </div>
+  </div>
+</section>
+
+<section id="signup">
+  <h2>Sign Up</h2>
+  <form id="signupForm">
+    <input type="text" name="fullname" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <input type="text" name="phone" placeholder="Phone Number" required>
+    <input type="text" name="referral" placeholder="Referral Code">
+    <button type="submit">Register</button>
+  </form>
+</section>
+
+<section id="profile">
+  <h2>Profile</h2>
+  <div class="card profile-card">
+    <p id="profileName">Name: Guest</p>
+    <p id="profileBalance">Balance: R100</p>
+    <div id="profileChart" style="height:300px;">
+      <!-- Mini chart preview -->
+      <div id="profile_widget"></div>
+      <script type="text/javascript">
+        new TradingView.widget({
+          "container_id": "profile_widget",
+          "width": "100%",
+          "height": 300,
+          "symbol": "FX_IDC:USDZAR",
+          "interval": "60",
+          "timezone": "Etc/UTC",
+          "theme": "light",
+          "style": "1",
+          "locale": "en",
+          "toolbar_bg": "#f1f3f6",
+          "enable_publishing": false,
+          "hide_top_toolbar": true,
+          "hide_legend": true,
+          "save_image": false
+        });
+      </script>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Contact Support: <a href="mailto:youremail@example.com">youremail@example.com</a>
+</footer>
+
+<script>
+  const signupForm = document.getElementById('signupForm');
+
+  // Load user data from localStorage
+  const userData = JSON.parse(localStorage.getItem('brokerUser'));
+  if(userData){
+    updateProfile(userData);
+    updateDashboard(userData);
+  }
+
+  signupForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const formData = {
+      fullname: this.fullname.value,
+      email: this.email.value,
+      phone: this.phone.value,
+      referral: this.referral.value,
+      balance: "R100"
+    };
+    localStorage.setItem('brokerUser', JSON.stringify(formData));
+    alert('Sign-up successful! You are now logged in.');
+    updateProfile(formData);
+    updateDashboard(formData);
+    this.reset();
+    location.href="#dashboard";
+  });
+
+  function updateDashboard(user){
+    document.getElementById('dashboardWelcome').textContent = "Welcome, " + user.fullname + "!";
+    document.getElementById('balanceDisplay').textContent = user.balance;
+  }
+
+  function updateProfile(user){
+    document.getElementById('profileName').textContent = "Name: " + user.fullname;
+    document.getElementById('profileBalance').textContent = "Balance: " + user.balance;
+  }
+</script>
+
+</body>
+</html>
